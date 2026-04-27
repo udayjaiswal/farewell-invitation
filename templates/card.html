@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Farewell Invitation | Sacred Heart Degree College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            font-family: 'Georgia', 'Times New Roman', 'Segoe UI', serif;
+            flex-direction: column;
+        }
+
+        /* INVITATION CARD - Mobile Responsive */
+        .invite-card {
+            background: #fffef5;
+            border-radius: 20px;
+            max-width: 550px;
+            width: 100%;
+            padding: 25px 20px 35px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid #d4af37;
+            position: relative;
+            margin: 10px;
+        }
+
+        /* LOGO SPACE - Center Top */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            min-height: 80px;
+        }
+        
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            background: #f5f0e0;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .logo-placeholder:hover {
+            background: #ede5c8;
+            border: 2px solid #b8860b;
+        }
+        
+        .logo-placeholder span {
+            font-size: 12px;
+            color: #8B6914;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .logo-label {
+            font-size: 10px;
+            color: #b8860b;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* CRYSTAL CLEAR TYPOGRAPHY - Mobile Optimized */
+        .mandala {
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            color: #b8860b;
+            margin-bottom: 8px;
+        }
+
+        .invite-line {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #3a2a1a;
+            font-weight: 600;
+            margin: 10px 0 8px;
+        }
+
+        .college-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1a0f05;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            margin: 8px 0;
+        }
+
+        .dept-name {
+            font-size: 1rem;
+            color: #8B6914;
+            font-style: italic;
+            margin: 5px 0;
+        }
+
+        .holding {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #5a3e1b;
+            font-weight: 700;
+            margin: 10px 0;
+            background: #f5f0e0;
+            display: inline-block;
+            padding: 4px 15px;
+            border-radius: 30px;
+        }
+
+        .guest-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1a0f05;
+            margin: 12px 0;
+            border-top: 2px solid #d4af37;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+            padding: 6px 18px;
+            background: #fffef5;
+            letter-spacing: 0.5px;
+            word-break: break-word;
+            max-width: 90%;
+        }
+
+        .date {
+            font-size: 1rem;
+            color: #2a1a0a;
+            font-weight: 700;
+            margin: 8px 0 4px;
+        }
+
+        .time {
+            font-size: 0.9rem;
+            color: #7a5a2a;
+            font-weight: 600;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px 0;
+            flex-wrap: wrap;
+        }
+        
+        .feature-item {
+            font-size: 0.8rem;
+            color: #8B5A2B;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .venue-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #5a3e1b;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+        
+        .venue-address {
+            font-size: 0.85rem;
+            color: #2a1a0a;
+            line-height: 1.4;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .bottom-deco {
+            margin-top: 20px;
+            font-size: 1rem;
+            letter-spacing: 6px;
+            color: #d4af37;
+        }
+
+        /* BUTTONS - Mobile Friendly */
+        .btn-download {
+            margin-top: 20px;
+            background: #d4af37;
+            border: none;
+            padding: 12px 25px;
+            font-size: 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #1a0f05;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            width: auto;
+            min-width: 250px;
+        }
+
+        .btn-download:hover {
+            background: #b8960c;
+            transform: scale(1.02);
+            color: white;
+        }
+
+        .btn-download:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .quality-badge {
+            margin-top: 12px;
+            font-size: 0.65rem;
+            color: #d4af37;
+            background: rgba(0,0,0,0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        
+        .logo-upload-btn {
+            margin-top: 8px;
+            background: transparent;
+            border: 1px solid #d4af37;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            cursor: pointer;
+            color: #b8860b;
+        }
+        
+        .logo-upload-btn:hover {
+            background: #d4af37;
+            color: white;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            .invite-card {
+                padding: 20px 15px 30px;
+                margin: 5px;
+            }
+            .college-name {
+                font-size: 1.3rem;
+            }
+            .guest-name {
+                font-size: 1.2rem;
+                padding: 5px 12px;
+            }
+            .date {
+                font-size: 0.9rem;
+            }
+            .time {
+                font-size: 0.8rem;
+            }
+            .feature-item {
+                font-size: 0.7rem;
+            }
+            .logo-placeholder {
+                width: 65px;
+                height: 65px;
+            }
+        }
+        
+        @media (max-width: 380px) {
+            .college-name {
+                font-size: 1.1rem;
+            }
+            .guest-name {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="invite-card" id="inviteCard">
+    <!-- LOGO SPACE - CENTER TOP -->
+    <div class="logo-container">
+        <div class="logo-placeholder" id="logoPlaceholder">
+            
+            <img id="logoImg" src="/images/shdc.png" class="logo-img" alt="College Logo">
+        </div>
+    </div>
+    <input type="file" id="logoInput" accept="image/*" style="display: none;">
+    
+
+    
+    <div class="invite-line">YOU ARE CORDIALLY INVITED TO THE</div>
+    
+    <div class="college-name">Sacred Heart Degree College</div>
+    
+    <div class="dept-name">Department of Computer Science</div>
+    
+    <div class="holding">🎓 FAREWELL PARTY 🎓</div> 
+    <div class="holding">Batch Of 2023 to 2026</div> <br>
+        <div class="guest-name" id="guestNameDisplay">Guest Name</div>
+    <br>
+<br>
+    <div class="mandala">Yatrant <br> <span style="font-size: 1rem;">The end of journey</span></div>
+    
+    
+    <div class="date">📅 Monday, 4th May 2026</div>
+    <div class="time">⏰ 10:30 AM – 12:00 PM ⏰</div>
+    
+    <div class="features">
+        <span class="feature-item">💃 DANCE 🕺</span>
+        <span class="feature-item">🎵 MUSIC 🎵</span>
+        <span class="feature-item">🍽️ LUNCH 🍽️</span>
+    </div>
+    
+    <div class="venue-label">📍 VENUE 📍</div>
+    <div class="venue-address">Shimt Hall<br>Sacred Heart Degree College Campus</div>
+    
+    <div class="bottom-deco">✧ ✧ ✧</div>
+</div>
+
+<button class="btn-download" id="downloadBtn">📸 DOWNLOAD</button>
+<div class="quality-badge">✨ made by Uday Jaiswal ✨</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script>
+    
+    // Logo upload functionality
+    let currentLogoData = null;
+    
+    document.getElementById('logoInput').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                currentLogoData = event.target.result;
+                const logoImg = document.getElementById('logoImg');
+                const logoText = document.getElementById('logoText');
+                logoImg.src = currentLogoData;
+                logoImg.style.display = 'block';
+                logoText.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    
+    // Set guest name
+    let guestName = localStorage.getItem('farewell_name');
+    if (!guestName || guestName === "Guest Name") {
+        guestName = prompt("✨ Enter guest name for invitation:", "Your Name");
+        if (guestName && guestName.trim() !== "") {
+            localStorage.setItem('farewell_name', guestName);
+        } else {
+            guestName = "Our Dear Guest";
+        }
+    }
+    document.getElementById('guestNameDisplay').innerHTML = guestName;
+    
+    // Function to restore logo in cloned element
+    function restoreLogoInClone(clonedDoc) {
+        if (currentLogoData) {
+            const clonedLogoImg = clonedDoc.getElementById('logoImg');
+            const clonedLogoText = clonedDoc.getElementById('logoText');
+            if (clonedLogoImg) {
+                clonedLogoImg.src = currentLogoData;
+                clonedLogoImg.style.display = 'block';
+                if (clonedLogoText) clonedLogoText.style.display = 'none';
+            }
+        }
+    }
+    
+    // ULTRA HD DOWNLOAD FUNCTION - Mobile Friendly
+    document.getElementById('downloadBtn').addEventListener('click', function() {
+        const btn = this;
+        const card = document.getElementById('inviteCard');
+        const originalText = btn.innerHTML;
+        
+        btn.innerHTML = '⏳ GENERATING 4K IMAGE...';
+        btn.disabled = true;
+        
+        // Force hardware acceleration
+        card.style.willChange = 'transform';
+        
+        html2canvas(card, {
+            scale: 3.5,                    // Optimized for mobile + crystal clear
+            backgroundColor: '#fffef5',
+            logging: false,
+            useCORS: true,
+            allowTaint: false,
+            windowWidth: card.scrollWidth,
+            windowHeight: card.scrollHeight,
+            imageTimeout: 0,
+            onclone: (clonedDoc, element) => {
+                const clonedCard = clonedDoc.getElementById('inviteCard');
+                if (clonedCard) {
+                    clonedCard.style.margin = '0';
+                    clonedCard.style.boxShadow = 'none';
+                }
+                // Restore logo in cloned document
+                if (currentLogoData) {
+                    const clonedLogoImg = clonedDoc.getElementById('logoImg');
+                    const clonedLogoText = clonedDoc.getElementById('logoText');
+                    if (clonedLogoImg) {
+                        clonedLogoImg.src = currentLogoData;
+                        clonedLogoImg.style.display = 'block';
+                        if (clonedLogoText) clonedLogoText.style.display = 'none';
+                    }
+                }
+            }
+        }).then(canvas => {
+            const link = document.createElement('a');
+            const guest = guestName.replace(/[^a-zA-Z0-9]/g, '_');
+            link.download = `Farewell_Invitation_${guest}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            btn.innerHTML = '✅ SAVED! CRYSTAL CLEAR ✅';
+            btn.style.background = '#2ecc71';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                btn.style.background = '#d4af37';
+            }, 2000);
+            
+        }).catch(error => {
+            console.error('Error:', error);
+            btn.innerHTML = '❌ TRY AGAIN';
+            btn.disabled = false;
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+            }, 2000);
+            alert('Please try again. Make sure you are connected to internet.');
+        });
+    });
+</script>
+</body>
+</html>

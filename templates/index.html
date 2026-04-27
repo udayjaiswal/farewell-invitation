@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Farewell Invitation | Sacred Heart Degree College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fireworks Canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Animated background orbs */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,154,158,0.3) 0%, rgba(255,255,255,0) 70%);
+            top: -100px;
+            left: -100px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            background: radial-gradient(circle, rgba(250,208,196,0.2) 0%, rgba(255,255,255,0) 70%);
+            right: -150px;
+            bottom: -100px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 28px 24px 36px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+            animation: floatIn 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes floatIn {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Header section */
+        .icon-badge {
+            /* background: linear-gradient(135deg, #ffb347, #ff6b6b); */
+            width: 100px;
+            height: 100px;
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 2.4rem;
+            /* box-shadow: 0 12px 20px rgba(0,0,0,0.2); */
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #ffd6a5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .sub {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.85rem;
+            margin-bottom: 28px;
+            font-weight: 500;
+        }
+
+        /* Input Groups */
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 60px;
+            font-size: 1rem;
+            color: white;
+            font-weight: 500;
+            transition: all 0.25s ease;
+            outline: none;
+            backdrop-filter: blur(4px);
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        select option {
+            background: #1e1a3a;
+            color: white;
+        }
+
+        select:focus, input:focus {
+            border-color: #ffb347;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 0 3px rgba(255, 180, 71, 0.3);
+        }
+
+        /* Modern Button */
+        .glow-btn {
+            background: linear-gradient(95deg, #ff9a3c, #ff6b6b);
+            border: none;
+            padding: 16px 20px;
+            width: 100%;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .glow-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 30px rgba(255, 107, 107, 0.5);
+            background: linear-gradient(95deg, #ffb347, #ff5252);
+        }
+
+        .glow-btn:active {
+            transform: translateY(2px);
+        }
+
+        .note {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 24px;
+            color: rgba(255, 255, 255, 0.6);
+            background: rgba(0,0,0,0.2);
+            padding: 8px 16px;
+            border-radius: 60px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .name-count {
+            text-align: right;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .glass-card {
+                padding: 22px 18px 30px;
+                border-radius: 40px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            select, input {
+                padding: 12px 16px;
+                font-size: 0.95rem;
+            }
+            .glow-btn {
+                padding: 14px 18px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="fireworksCanvas"></canvas>
+
+<div class="glass-card">
+    <div class="icon-badge">
+        <img class="icon-badge" src="/images/shdc.png" alt="">
+    </div>
+    <h1>Farewell Invitation</h1>
+    <div class="sub">✨ Select your class/staff & name ✨</div>
+
+    <div class="input-group">
+        <label>🏛️ Select 🏛️</label>
+        <select id="deptSelect">
+            <option value="">-- Select --</option>
+            <option value="BCA III Year">BCA III Year</option>
+            <option value="BCA II Year">BCA II Year</option>
+            <option value="BCA I Year">BCA I Year</option>
+            <option value="Faculty">Faculty & Staff</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>👤 Your Name</label>
+        <select id="studentNameSelect">
+            <option value="">-- First select department --</option>
+        </select>
+        <div class="name-count" id="nameCount"></div>
+    </div>
+
+    <button class="glow-btn" id="generateBtn">
+        ✨ Generate Invitation Card ✨
+    </button>
+    
+    <div style="text-align: center;">
+        <div class="note">⚠️ Only authorized students & faculty can generate invitation</div>
+    </div>
+</div>
+
+<script>
+    // COMPLETE DATABASE WITH ALL NAMES
+    const departmentNames = {
+        "BCA III Year": [
+            "Kavya Gupta", "Afifa", "Tanishka Verma", "Akarshita Srivastava", "Riya Gupta",
+            "Anjali Awasthi", "Shagun Nishad", "Anukra Mishra", "Ayushi Pal", "Soumya Singh",
+            "Khushi Rastogi", "Sanya Sharma", "Riya Mishra", "Shreya Singh", "Mandvi Shukla",
+            "Archita Yadav", "Nistha Thakur", "Anshika Mishra", "Kavya Verma", "Sakshi Mishra",
+            "Kuldeep Kumar", "Preyes Narayan Singh", "Varun Kant Diwakar", "Ayush Mishra", "Tanmay Shukla",
+            "Devesh Kumar", "Pranjal Kushwaha", "Atul Verma", "Vaibhav Krishna Srivastava", "Ayushmaan Mishra",
+            "Shivansh Singh", "Aksh Deva Sharma", "Piyush Awasthi", "Aniket Kashyap", "Ashish",
+            "Sanskar Pandey", "Vishwanaath", "Yash Mishra", "Siddhesh", "Ansh Gupta",
+            "Isha", "Kalash Barnawal", "Saurabh Verma", "Harsh Gupta", "Shaurya Verma",
+            "Sahil Gupta", "Pranshu Gupta", "Brijesh Kumar", "Shivom", "Arush Verma",
+            "Aryan Kumar", "Piyush Dhuriya", "Sudhanshu Singh", "Piyush Verma", "Kshitij Gupta",
+            "Faiz", "Saif", "Hunzala", "Rohit", "Arjit Singh"
+        ],
+        
+        "BCA II Year": [
+            "Shaswat Baranwal", "Akhil Tiwari", "Poornodaya Singh", "Riya", "Priya",
+            "Shashank Vaish", "Uday Jaiswal", "Sukriti", "Anushka", "Sheetal",
+            "Rishabh Patwa", "Pratibha", "Devraj", "Akshara", "Divyanshi",
+            "Sumedha", "Balveer", "Raj", "Tanmay Singh Chauhan", "Vikash Gupta",
+            "Alok Mishra", "Vibhuraj Shukla", "Ayush Verma", "Deepshikha", "Nitya",
+            "Mahi", "Raja Bhaiya", "Tanishq Mishra", "Shalendra Shukla", "Diwakar Maurya",
+            "Devendra", "Krati", "Sunaina", "Mohd. Faisal", "Falak Khan"
+        ],
+        
+        "BCA I Year": [
+            "Fatima Zahra", "Vaishnavi Trivedi", "Akarsh Chauhan", "Mariyam Fatima", "Shrawill Srivastava",
+            "Ayush Bajpai", "Mohd Zaid Iqrar", "Poorvi Kanaujiya", "Shubhi Saxena", "Arti Kamboj",
+            "Pavni Vaish", "Agrima Srivastava", "Kriti Saini", "Mahek Rathour", "Zoina",
+            "Vaibhav Verma", "Deepa Maurya", "Shivam Bajpai", "Aparna Thakur", "Mohd Anas Khan",
+            "Anshuman", "Adarsh Vaishy", "Shobhit Awasthi", "Rudra Pratap Singh", "Ishita Shukla",
+            "Madalsa Srivastava", "Kartikey Singh", "Krish Gupta", "Mahi Srivastava", "Anvita Mishra",
+            "Srishti Dixit", "Yash Pathak", "Srishti Yadav", "Abhishek Shukla", "Archita Mishra",
+            "Ankit Kumar", "Sakshi Gupta", "Anya Srivastava", "Insha Naaz", "Shiv Agarwal",
+            "Ayush Mishra", "Abida Khatoon", "Kameshwar Nath"
+        ],
+        
+        "Faculty": [
+            "Mr. Kamal Bajpai", "Mr. Ravi Kant Yadav", "Dr. Mrs. Sayma Samreen", "Mr. Vishwadeep Shukla",
+            "Dr. (Mrs.) Shashi Kala Mishra", "Dr. Manoj Dhameja", "Dr. Manish Gupta", "Dr. Arshad Ali",
+            "Ms. Komal Jain", "Ms. Shraddha Srivastava", "Dr. Sanket Verma", "Dr. Rajesh Kumar Srivastav",
+            "Dr. Yogesh Chandra Dixit", "Ms. Lata Verma", "Dr. Kush Kumar Patwa", "Mrs. Reema Sharma",
+            "Mr. Sandeep Kumar", "Mr. Sarthak Mahavar", "Mr. Mohit Srivastava", "Mr. Pankaj Srivastava",
+            "Ms. Richa Pandey", "Mr. Ishan Dwivedi", "Ms. Sonali Srivastava", "Mr. Gayas Ansari", "Mrs. Shivangi Srivastava",
+            "Rev. Dr. Johny Antony P", "Rev. Dr. Johnson X Palackapillil", "Rev. Dr. Sajimon Philip",
+            "Mrs. Rashmi Mishra", "Mrs. Shobhita Tandon", "Mrs. Neema Gupta",
+            "Mr. Dushyant Jaiswal", "Mr. Kaushal Kishore Mishra", "Mr. Shri Prakash Singh",
+            "Mr. Chandra Prakash Awasthi", "Mr. Anil Kumar Strivastava", "Mr. Kuldeep Ming",
+            "Mr. Shambhu", "Mr. Kunhu Lal", "Mr. Deepak Kumar", "Mr. Surendra",
+            "Mr. Molhe", "Mr. Amrendra Kumar Bharti", "Mr. Wilfred Haward", "Mr. Satish",
+            "Mr. Shri Nath Gupta", "Rev. Sr. Neola", "Ms. Akshada Maratha"
+        ]
+    };
+
+    // FIREWORKS VARIABLES
+    let fireworksActive = true;
+    let animationId = null;
+    let particles = [];
+    let canvas, ctx, width, height;
+
+    // PARTICLE CLASS
+    class Particle {
+        constructor(x, y, color, speedX = null, speedY = null, size = null) {
+            this.x = x;
+            this.y = y;
+            this.color = color;
+            this.size = size || Math.random() * 6 + 2;
+            this.speedX = speedX !== null ? speedX : (Math.random() - 0.5) * 10;
+            this.speedY = speedY !== null ? speedY : (Math.random() - 0.5) * 10 - 3;
+            this.gravity = 0.15;
+            this.alpha = 1;
+            this.decay = 0.008 + Math.random() * 0.01;
+        }
+        update() {
+            this.speedY += this.gravity;
+            this.x += this.speedX;
+            this.y += this.speedY;
+            this.alpha -= this.decay;
+        }
+        draw() {
+            if (!ctx) return;
+            ctx.save();
+            ctx.globalAlpha = this.alpha;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    function createExplosion(x, y, count = 100) {
+        const colors = ['#FFD700', '#FFA500', '#FFC125', '#DAA520', '#B8860B', '#FF69B4', '#FFC0CB', '#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93'];
+        for(let i = 0; i < count; i++) {
+            let color = colors[Math.floor(Math.random() * colors.length)];
+            particles.push(new Particle(x, y, color));
+        }
+    }
+
+    function burstRandom() {
+        if (!fireworksActive || !width || !height) return;
+        const x = Math.random() * width;
+        const y = Math.random() * height * 0.7 + 30;
+        createExplosion(x, y, 80);
+    }
+
+    function startFireworks() {
+        canvas = document.getElementById('fireworksCanvas');
+        if (!canvas) return;
+        ctx = canvas.getContext('2d');
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        particles = [];
+        
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Center blast on card
+        const cardElement = document.querySelector('.glass-card');
+        if (cardElement) {
+            const rect = cardElement.getBoundingClientRect();
+            const centerX = rect.left + rect.width/2;
+            const centerY = rect.top + rect.height/3;
+            createExplosion(centerX, centerY, 120);
+        }
+        
+        // Welcome fireworks bursts
+        for(let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                if (fireworksActive) burstRandom();
+            }, i * 150);
+        }
+        
+        // Second round after 3 seconds
+        setTimeout(() => {
+            for(let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    if (fireworksActive) burstRandom();
+                }, i * 120);
+            }
+        }, 3000);
+        
+        function animate() {
+            if (!fireworksActive || !ctx || !canvas) {
+                if (ctx) ctx.clearRect(0, 0, width, height);
+                return;
+            }
+            ctx.clearRect(0, 0, width, height);
+            for(let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if(particles[i].alpha <= 0) {
+                    particles.splice(i,1);
+                    i--;
+                }
+            }
+            animationId = requestAnimationFrame(animate);
+        }
+        animate();
+    }
+
+    // TRIGGER FIREWORKS ON BUTTON CLICK - FIXED
+    function triggerButtonFireworks() {
+        if (!canvas || !ctx) return;
+        
+        const btn = document.querySelector('.glow-btn');
+        if (!btn) return;
+        
+        const rect = btn.getBoundingClientRect();
+        const centerX = rect.left + rect.width/2;
+        const centerY = rect.top + rect.height/2;
+        
+        // Big blast on button
+        createExplosion(centerX, centerY, 150);
+        
+        // Multiple bursts around button
+        for(let i = 0; i < 40; i++) {
+            setTimeout(() => {
+                if (!fireworksActive) return;
+                const offsetX = (Math.random() - 0.5) * 150;
+                const offsetY = (Math.random() - 0.5) * 100;
+                createExplosion(centerX + offsetX, centerY + offsetY, 50);
+            }, i * 30);
+        }
+    }
+
+    // Populate dropdown
+    const deptSelect = document.getElementById('deptSelect');
+    const nameSelect = document.getElementById('studentNameSelect');
+    const nameCountDiv = document.getElementById('nameCount');
+
+    deptSelect.addEventListener('change', function() {
+        const selectedDept = this.value;
+        
+        nameSelect.innerHTML = '<option value="">-- Select your name --</option>';
+        
+        if (selectedDept && departmentNames[selectedDept]) {
+            const names = departmentNames[selectedDept];
+            names.sort().forEach(name => {
+                const option = document.createElement('option');
+                option.value = name;
+                option.textContent = name;
+                nameSelect.appendChild(option);
+            });
+            nameCountDiv.innerHTML = `📋 Total ${names.length} names in this department`;
+            nameSelect.disabled = false;
+        } else {
+            nameCountDiv.innerHTML = '';
+            nameSelect.disabled = true;
+        }
+    });
+
+    // Generate invitation - WITH FIREWORKS ON CLICK
+    document.getElementById('generateBtn').addEventListener('click', function() {
+        const dept = deptSelect.value;
+        const userName = nameSelect.value;
+
+        if(dept === "") {
+            alert("❌ Please select your department first!");
+            return;
+        }
+        if(userName === "") {
+            alert("❌ Please select your name from the list!");
+            return;
+        }
+
+        // TRIGGER FIREWORKS BLAST
+        triggerButtonFireworks();
+        
+        // Store data
+        localStorage.setItem('farewell_dept', dept);
+        localStorage.setItem('farewell_name', userName);
+        
+        // Redirect after fireworks effect
+        setTimeout(() => {
+            window.location.href = "card.html";
+        }, 600);
+    });
+
+    // Start fireworks when page loads
+    window.addEventListener('DOMContentLoaded', () => {
+        startFireworks();
+    });
+</script>
+</body>
+</html>
